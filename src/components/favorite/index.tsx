@@ -4,6 +4,8 @@ import { formatDate } from '../../utils/formateDate';
 import { getFavoriteTeam, saveFavoriteTeam } from '../../utils/storage';
 import CardMatch from './match';
 
+import { TEAMS } from '../../constants/teams';
+
 export interface MatchItem {
   title: string;
   homeTeam?: string;
@@ -45,31 +47,7 @@ export function FavoriteTeamCard() {
     await saveFavoriteTeam(teamName);
   };
   
-   const teams = [
-    { name: "Cruzeiro", logo: "https://r2.thesportsdb.com/images/media/team/badge/upsvvu1473538059.png" },
-    { name: "Atlético", logo: "https://r2.thesportsdb.com/images/media/team/badge/x5lixs1743742872.png" },
-    { name: "Palmeiras", logo: "https://r2.thesportsdb.com/images/media/team/badge/vsqwqp1473538105.png" },
-    { name: "São Paulo", logo: "https://r2.thesportsdb.com/images/media/team/badge/sxpupx1473538135.png" },
-    { name: "Corinthians", logo: "https://r2.thesportsdb.com/images/media/team/badge/vvuvps1473538042.png" },
-    { name: "Santos", logo: "https://r2.thesportsdb.com/images/media/team/badge/j8xk9g1679447486.png" },
-    { name: "Mirassol", logo: "https://r2.thesportsdb.com/images/media/team/badge/tfth1h1617198957.png" },
-    { name: "Bragantino", logo: "https://r2.thesportsdb.com/images/media/team/badge/2p7tl41701423595.png" },
-    { name: "Flamengo", logo: "https://r2.thesportsdb.com/images/media/team/badge/syptwx1473538074.png" },
-    { name: "Vasco da Gama", logo: "https://r2.thesportsdb.com/images/media/team/badge/ynqlxo1630521109.png" },
-    { name: "Botafogo", logo: "https://r2.thesportsdb.com/images/media/team/badge/bs5mbw1733004596.png" },
-    { name: "Fluminense", logo: "https://r2.thesportsdb.com/images/media/team/badge/stvvwp1473538082.png" },
-    { name: "Grêmio", logo: "https://r2.thesportsdb.com/images/media/team/badge/uvpwyt1473538089.png" },
-    { name: "Internacional", logo: "https://r2.thesportsdb.com/images/media/team/badge/yprvxx1473538097.png" },
-    { name: "Juventude", logo: "https://r2.thesportsdb.com/images/media/team/badge/ims5r81595004684.png" },
-    { name: "Vitória", logo: "https://r2.thesportsdb.com/images/media/team/badge/tysrrx1473538156.png" },
-    { name: "Bahia", logo: "https://r2.thesportsdb.com/images/media/team/badge/xuvtsv1473539308.png" },
-    { name: "Fortaleza", logo: "https://r2.thesportsdb.com/images/media/team/badge/tosmdr1532853458.png" },
-    { name: "Ceará", logo: "https://r2.thesportsdb.com/images/media/team/badge/rxxvyp1464886685.png" },
-    { name: "Sport Recife", logo: "https://r2.thesportsdb.com/images/media/team/badge/tyrbls1545421563.png" },
-    
-    
-  ];
-
+  // Teams loaded from constants
 
   useEffect(() => {
     async function loadTeam() {
@@ -143,7 +121,7 @@ export function FavoriteTeamCard() {
     return (
     <View className="flex flex-row flex-wrap justify-between px-3 pt-4">
 
-      {teams.map((team) => (
+      {TEAMS.map((team) => (
         <Pressable
           key={team.name}
           onPress={() => handleSelect(team.name)}
